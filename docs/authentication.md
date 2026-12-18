@@ -14,6 +14,8 @@ HestiaCP accepts three kinds of credentials.
 | Legacy API key | all | The old single `hash` key. |
 | Username + password | all | Only accepted for the root/admin user. |
 
+Use an access key for new projects. HestiaCP plans to remove legacy API keys and username and password logins in version 1.11. Servers installed with HestiaCP 1.10.11 or later already have both turned off: requests with them throw a `ProcessException` with the code `ResponseCode::E_DISABLED`. Updating an existing server to 1.10.11 doesn't change its setting.
+
 ## Creating a client
 
 ### The short way

@@ -55,9 +55,9 @@ $dns->changeDomainDnssec('example.com', false); // turn off and delete the keys
 $dns->listDnssecPublicKey('example.com'); // ['RECORD' => '...', 'KEYTAG' => '...', 'ALGORITHM' => '...', 'KEY' => '...', 'DS' => '...', ...]
 ```
 
-HestiaCP supports DNSSEC only when `DNS_CLUSTER_SYSTEM` is `hestia-zone` and BIND is newer than 9.16.18. Otherwise `changeDomainDnssec()` throws a `ProcessException` with the code `ResponseCode::E_DISABLED`.
+DNSSEC needs a BIND version newer than 9.16.18. On a server in a DNS cluster, `DNS_CLUSTER_SYSTEM` also has to be `hestia-zone`; before HestiaCP 1.10.11, that applies to servers without a cluster too. Otherwise `changeDomainDnssec()` throws a `ProcessException` with the code `ResponseCode::E_DISABLED`.
 
-`addDomain()` doesn't run this check (as of HestiaCP 1.10.9): with `$dnssec` set to `true` on such a server, HestiaCP still creates the keys and marks the domain as DNSSEC-enabled, but `changeDomainDnssec()` then can't turn it off. Pass `$dnssec` only on a server that supports DNSSEC.
+`addDomain()` doesn't run this check (as of HestiaCP 1.10.11): with `$dnssec` set to `true` on a server that doesn't support DNSSEC, HestiaCP still creates the keys and marks the domain as DNSSEC-enabled, but `changeDomainDnssec()` then can't turn it off. Pass `$dnssec` only on a server that supports DNSSEC.
 
 ## Records
 

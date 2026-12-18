@@ -44,12 +44,14 @@ $web->changeDomainIp('example.com', '192.0.2.20');
 
 ```php
 $web->addDomainRedirect('example.com', 'www.example.com');             // 301 to the same path on www.example.com
-$web->addDomainRedirect('example.com', 'https://example.org/new', 302); // any status code
+$web->addDomainRedirect('example.com', 'https://example.org/new', 302); // 301, 302, 303, 307 or 308
 
 $web->deleteDomainRedirect('example.com');
 ```
 
-The redirect is stored as `REDIRECT` and `REDIRECT_CODE` in `listDomain()`. HestiaCP removes a trailing slash from the target.
+The redirect is stored as `REDIRECT` and `REDIRECT_CODE` in `listDomain()`. HestiaCP removes a trailing slash and a query string from the target.
+
+Since version 1.10.11, HestiaCP refuses any other status code, and a target whose path contains a character with a special meaning in the nginx configuration, such as `;`, `{`, `}` or `$`: `addDomainRedirect()` then throws a `ProcessException` with the code `ResponseCode::E_INVALID`. Percent-encode those characters, for example `%3B` for `;`. Older versions accept both, which can keep nginx from restarting.
 
 ## HTTP authentication
 

@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Users: `delete()` and `DeleteUser` take `$restart` and `$deleteBackups`, for example `delete('jane', deleteBackups: true)` to delete the user's backups too (HestiaCP 1.10.10 or later; older versions ignore it and keep the backups). Each is only sent when set, so HestiaCP keeps its own defaults.
 
+### Changed
+
+- Docs: updated for HestiaCP 1.10.11. Redirects accept only the status codes 301, 302, 303, 307 and 308 ([docs/web.md](docs/web.md#redirects)), DNSSEC no longer needs a DNS cluster setting on servers without a cluster ([docs/dns.md](docs/dns.md#dnssec)), and legacy API keys and passwords are turned off on new servers and will be removed in HestiaCP 1.11 ([docs/authentication.md](docs/authentication.md#credentials)).
+
 ## [3.0.0] - 2026-11-20
 
 This release removes what 2.1.0 deprecated, cleans up the structure and contains breaking changes, marked **BC break** below. See [UPGRADING.md](UPGRADING.md) for how to migrate from v2. It also adds mail quotas, catch-all addresses, mail domain settings and SSL, web redirects and HTTP authentication, user profile changes and package management. Every module method was tested against a live HestiaCP 1.10.9 server.

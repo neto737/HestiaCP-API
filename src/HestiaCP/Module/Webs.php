@@ -490,7 +490,7 @@ class Webs extends Module {
 	 *
 	 * @param string    $domain
 	 * @param string    $redirect Target, e.g. www.example.com or https://example.org/path
-	 * @param int       $code     HTTP status code of the redirect, e.g. 301 or 302
+	 * @param int       $code     HTTP status code of the redirect: 301, 302, 303, 307 or 308
 	 * @param bool|null $restart  Restart the web server, or null for HestiaCP's default
 	 * @return bool
 	 * @throws \neto737\HestiaCP\Exceptions\ClientException
