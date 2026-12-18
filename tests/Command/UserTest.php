@@ -139,6 +139,14 @@ class UserTest extends \PHPUnit\Framework\TestCase {
 		$command->process(new Response());
 	}
 
+	public function testDeleteUserRestartAndBackups(): void {
+		$this->assertSame(['arg1' => 'admin', 'arg2' => 'no'], (new DeleteUser('admin', false))->getRequestParams());
+		$this->assertSame(['arg1' => 'admin', 'arg2' => 'yes', 'arg3' => 'no'], (new DeleteUser('admin', true, false))->getRequestParams());
+
+		// an unset restart is sent empty, so the backups argument keeps its position
+		$this->assertSame(['arg1' => 'admin', 'arg2' => '', 'arg3' => 'yes'], (new DeleteUser('admin', deleteBackups: true))->getRequestParams());
+	}
+
 	public function testSuspendUser(): void {
 		$command = new SuspendUser('admin');
 		$this->assertSame('v-suspend-user', $command->getName());

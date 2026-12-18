@@ -65,10 +65,16 @@ $users->changeRole('other_user', 'admin'); // user, admin or dns-cluster
 $users->suspend('other_user');
 $users->unsuspend('other_user');
 
-$users->delete('other_user');
+$users->delete('other_user');                      // keeps the user's backups
+$users->delete('other_user', deleteBackups: true); // deletes them too
 ```
 
 `suspend()` and `unsuspend()` take an optional second argument, `$restart` (default `false`), that restarts the affected services.
+
+`delete()` takes two optional arguments after the username:
+
+- `$restart`: `false` doesn't restart the web and DNS servers. `null` (default) leaves it to HestiaCP, which restarts them, or schedules the restart when the server is set up for scheduled restarts.
+- `$deleteBackups`: `true` also deletes the backups listed by `listBackups()` in the [backup module](backups.md). `null` (default) and `false` keep them. It needs HestiaCP 1.10.10 or later: older versions ignore it and keep the backups. `delete()` returns `true` even when HestiaCP couldn't delete one of the backups, for example from a remote server.
 
 ## Backing up all users
 

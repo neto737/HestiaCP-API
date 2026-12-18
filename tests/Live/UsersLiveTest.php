@@ -43,6 +43,15 @@ class UsersLiveTest extends LiveTestCase {
 		$this->assertSame('no', $users->detail(self::user())['SUSPENDED']);
 	}
 
+	public function testDeleteWithBackups(): void {
+		$users = static::$client->getModuleUser();
+		$name = self::user() . 'd';
+
+		$this->assertTrue($users->add($name, self::password(), $name . '@example.net'));
+		$this->assertTrue($users->delete($name, deleteBackups: true));
+		$this->assertArrayNotHasKey($name, $users->list());
+	}
+
 	public function testErrorsCarryTheExitCodeAndHestiaMessage(): void {
 		try {
 			static::$client->getModuleUser()->add(self::user(), self::password(), 'x@example.net');

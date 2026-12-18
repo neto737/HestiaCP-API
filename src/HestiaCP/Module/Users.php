@@ -142,14 +142,18 @@ class Users extends Module {
 
 	/**
 	 * This function deletes a certain user and all his resources such as domains, databases, cron jobs, etc.
+	 * The user's backups are kept, unless $deleteBackups is true.
 	 *
-	 * @param string $user
+	 * @param string    $user
+	 * @param bool|null $restart       Restart the web and DNS servers, or null for HestiaCP's default
+	 * @param bool|null $deleteBackups Delete the user's backups too, or null for HestiaCP's default (keep them).
+	 *                                 Needs HestiaCP 1.10.10 or later; older versions ignore it and keep the backups.
 	 * @return bool
 	 * @throws \neto737\HestiaCP\Exceptions\ClientException
 	 * @throws \neto737\HestiaCP\Exceptions\ProcessException
 	 */
-	public function delete(string $user): bool {
-		return $this->client->send(new DeleteUser($user));
+	public function delete(string $user, ?bool $restart = null, ?bool $deleteBackups = null): bool {
+		return $this->client->send(new DeleteUser($user, $restart, $deleteBackups));
 	}
 
 	/**

@@ -94,9 +94,9 @@ class ModuleSendTest extends \PHPUnit\Framework\TestCase {
 			['arg1' => 'bob', 'arg2' => 'yes']
 		];
 		yield 'Users::delete' => [
-			fn (Client $c) => $c->getModuleUser()->delete('bob'),
+			fn (Client $c) => $c->getModuleUser()->delete('bob', false, true),
 			'v-delete-user',
-			['arg1' => 'bob']
+			['arg1' => 'bob', 'arg2' => 'no', 'arg3' => 'yes']
 		];
 		yield 'Users::backup' => [
 			fn (Client $c) => $c->getModuleUser()->backup(),

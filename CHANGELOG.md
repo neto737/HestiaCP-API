@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Users: `delete()` and `DeleteUser` take `$restart` and `$deleteBackups`, for example `delete('jane', deleteBackups: true)` to delete the user's backups too (HestiaCP 1.10.10 or later; older versions ignore it and keep the backups). Each is only sent when set, so HestiaCP keeps its own defaults.
+
 ## [3.0.0] - 2026-11-20
 
 This release removes what 2.1.0 deprecated, cleans up the structure and contains breaking changes, marked **BC break** below. See [UPGRADING.md](UPGRADING.md) for how to migrate from v2. It also adds mail quotas, catch-all addresses, mail domain settings and SSL, web redirects and HTTP authentication, user profile changes and package management. Every module method was tested against a live HestiaCP 1.10.9 server.
